@@ -1,0 +1,110 @@
+
+from abc import ABC, abstractmethod
+
+
+# Родительский класс
+class Team(ABC):
+    def __init__(self, name):
+        self.name = name
+        self.__results = []
+
+    def add_result(self, result):
+        self.__results.append(result)
+
+    def get_results(self):
+        return self.__results.copy()
+
+    def count_wins(self):
+        return self.__results.count("win") + self.__results.count("fifth_win")
+
+    @abstractmethod
+    def points(self):
+        pass
+
+
+# Футбольная команда
+class FootballTeam(Team):
+    def points(self):
+        total = 0
+        for result in self.get_results():
+            if result == "win":
+                total += 3
+            elif result == "draw":
+                total += 1
+        return total
+
+
+# Баскетбольная команда
+class BasketballTeam(Team):
+    def points(self):
+        total = 0
+        for result in self.get_results():
+            if result == "win":
+                total += 2
+            elif result == "lose":
+                total += 1
+        return total
+
+
+# Волейбольная команда
+class VolleyballTeam(Team):
+    def points(self):
+        total = 0
+        for result in self.get_results():
+            if result == "win":
+                total += 3
+            elif result == "fifth_win":
+                total += 2
+            elif result == "fifth_lose":
+                total += 1
+        return total
+
+
+# Создание команд
+football = FootballTeam("Футбол")
+basketball = BasketballTeam("Баскетбол")
+volleyball = VolleyballTeam("Волейбол")
+
+
+# Добавление результатов
+for i in range(4):
+    football.add_result("win")
+
+for i in range(2):
+    football.add_result("draw")
+
+
+for i in range(5):
+    basketball.add_result("win")
+
+for i in range(3):
+    basketball.add_result("lose")
+
+
+for i in range(3):
+    volleyball.add_result("win")
+
+volleyball.add_result("fifth_win")
+
+for i in range(2):
+    volleyball.add_result("fifth_lose")
+
+
+# Турнирные таблицы
+teams = [football, basketball, volleyball]
+
+print("СПОРТИВНАЯ ЛИГА")
+
+for team in teams:
+    print("--------------------")
+    print("Команда:", team.name)
+    print("Очки:", team.points())
+    print("Победы:", team.count_wins())
+
+
+# Команда с наибольшим количеством побед
+best_team = max(teams, key=lambda team: team.count_wins())
+
+print("--------------------")
+print("Больше всего побед:", best_team.name)
+print("Количество побед:", best_team.count_wins())
